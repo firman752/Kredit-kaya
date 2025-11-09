@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kredit Kaya</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: ghostwhite;
+  }
+  header {
+    background: green;
+    color: greenyellow;
+    padding: 15px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 20px;
+  }
+  .content {
+    padding: 15px;
+    padding-bottom: 70px;
+  }
+  .card {
+    background: black;
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .card h2 {
+    margin: 10px 0;
+    font-size: 36px;
+  }
+  .card button {
+    background: green;
+    border: none;
+    color: honeydew;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  .section {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+  }
+  .setting-item {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .setting-item:hover {
+    background: #fffbf7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    background: black;
+    border-top: 1px solid #ddd;
+    z-index: 50;
+  }
+  .nav button {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: oldlace;
+  }
+  .nav button.active {
+    color: greenyellow;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 99;
+  }
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+  }
+  .pin-input {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+  }
+  .pin-input input {
+    width: 40px;
+    height: 50px;
+    text-align: center;
+    font-size: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  .btn {
+    background: greenyellow;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+  }
+  .btn.cancel { background: #ccc; color: #000; margin-left: 8px; }
+  .hidden { display: none; }
+
+  /* LOGIN PAGE */
+  #loginPage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: ghostwhite;
+    text-align: center;
+  }
+  #loginPage input {
+    padding: 12px;
+    margin: 8px 0;
+    width: 80%;
+    border-radius: 8px;
+    border: 1px solid orangered;
+    font-size: 16px;
+  }
+  #loginPage button {
+    width: 85%;
+    margin: 8px 0;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  /* STATUS PINJAMAN */
+  .status-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  .status-item h3 {
+    margin: 0;
+    color: green;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <h1 style="color:green; font-weight:1000;">Kredit Kaya</h1>
+  <p style="color:#333; margin-bottom:20px;">Masuk ke Akun Kredit kayamu</p>
+  <input id="loginPhone" type="text" placeholder="Nomor HP /">
+  <input id="loginPassword" type="password" placeholder="Kata Sandi">
+  <button id="btnLogin" style="background:green; color:#fff;">Login</button>
+  <button id="btnDaftar" style="background:orangered; color:#fff;">Daftar</button>
+  <div class="section">
+    <p>Diawasi oleh Otoritas Jasa Keuangan (OJK).
+      Peringatan: Hati-hati, transaksi ini berisiko tinggi. Anda dapat saja
+      mengalami kerugian atau kehilangan uang. Jangan berutang jika tidak
+      memiliki kemampuan membayar. Pertimbangkan secara bijak sebelum
+      bertransaksi.</p>
+  </div>
+  </div>
+  
+<header>Kredit Kaya</header>
+
+<!-- HOME -->
+<div id="homePage" class="content hidden">
+  <marquee behavior="scroll" direction="left" style="background:orangered;color:white;padding:8px;border-radius:8px;">
+Selamat datang di Aplikasi Kredit Kaya — Nikmati pinjaman cepat, aman, dan terpercaya suku bunga rendah tanpa ada biaya admin kredit kaya ini telah di awasi oleh otoritas jasa keuangan atau OJK
+  </marquee>
+  <div class="card">
+    <p>Limit Yang Dicairkan</p>
+    <h2>Rp 10.500.000</h2>
+    <p>Nikmati biaya cicilan 0.10% per hari</p>
+    <button id="btnCair">Cairkan</button>
+  </div>
+  <div class="section">
+    <h3>Tagihan Saat Ini</h3>
+    <p>✅ Kamu tidak memiliki tagihan dalam 10 hari ke depan</p>
+  </div>
+  <div class="section">
+    Kredit Kaya oleh PT Lentera Dana Nusantara berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK).
+    Peringatan: Hati-hati, transaksi ini berisiko tinggi. Anda dapat saja
+    mengalami kerugian atau kehilangan uang. Jangan berutang jika tidak
+    memiliki kemampuan membayar. Pertimbangkan secara bijak sebelum
+    bertransaksi.
+  </div>
+  </div>
+
+<!-- RIWAYAT -->
+<div id="riwayatPage" class="content hidden">
+  <div class="section"><h3>Riwayat Transaksi</h3>
+  <p>Tidak ada pinjaman yang tercatat saat ini.</p></div>
+</div>
+
+<!-- STATUS PINJAMAN -->
+<div id="statusPage" class="content hidden">
+<div class="section">
+  <h3>Siap untuk dicairkan</h3>
+  <p>Tinggal 1 langkah lagi pinjamanmu bisa dicairkan 5 menit langsung masuk ke rekening pribadimu.</p>
+</div>
+<div class="section">
+  <h3>Pinjaman Disetujui - Menunggu Pendanaan</h3>
+  <p>Pinjaman kamu telah disetujui dan sedang menunggu pendanaan. Lihat lebih lanjut di halaman transaksi.</p>
+</div>
+<div class="section">
+  <h3>Waiting for Disbursement</h3>
+  <p>Pinjaman kamu telah didanai dan sedang proses pencairan. Harap menunggu dan cek secara berkala.</p>
+</div>
+<div class="section">
+  <h3>Pemberitahuan Pengajuan Limit</h3>
+  <p>Selamat, Anda telah dapat limit kredit Rp10.500.000. Hanya 1 langkah lagi dapat dicairkan. Ayo ajukan.</p>
+</div>
+</div>
+
+<!-- PENGATURAN -->
+<div id="pengaturanPage" class="content hidden">
+  <div class="section">
+    <h3>Pengaturan Akun</h3>
+    <div class="setting-item" onclick="openPinModal('Tambah Foto Profil')">📸 Tambahkan Foto Profil</div>
+    <div class="setting-item" onclick="openPinModal('Ubah Data')">✏️ Ubah Data</div>
+    <div class="setting-item" onclick="openPinModal('Info Rekening')">🏦 Info Rekening</div>
+    <div class="setting-item" onclick="openPinModal('Ubah No Handphone')">📱 Ubah No Handphone</div>
+    <div class="setting-item" onclick="openPinModal('Ubah PIN')">🔒 Ubah PIN</div>
+    <div class="setting-item" onclick="openPinModal('Ganti Password')">🔑 Ganti Password</div>
+    <div class="setting-item" onclick="logout()">🚪 Keluarkan Akun</div>
+  </div>
+</div>
+
+<!-- NAVIGASI -->
+<div class="nav">
+  <button id="navHome" class="active">Home</button>
+  <button id="navRiwayat">Riwayat</button>
+  <button id="navStatus">Status Pinjaman</button>
+  <button id="navPengaturan">Pengaturan</button>
+</div>
+
+<!-- MODAL PIN -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3>Masukkan PIN</h3>
+    <p id="pinTitle">Verifikasi PIN untuk melanjutkan</p>
+    <div class="pin-input" id="pinInputs"></div>
+    <div>
+      <button class="btn" id="btnConfirmPin">Konfirmasi</button>
+      <button class="btn cancel" id="btnCancelPin">Batal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // === CEK STATUS LOGIN ===
+  document.addEventListener("DOMContentLoaded", () => {
+    const isLogin = localStorage.getItem("sudahLogin");
+    if (isLogin === "true") {
+      tampilHalamanUtama();
+    } else {
+      tampilHalamanLogin();
+    }
+  });
+
+  function tampilHalamanUtama() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.querySelector('header').style.display = 'block';
+    document.querySelector('.nav').style.display = 'flex';
+    document.getElementById('homePage').classList.remove('hidden');
+  }
+
+  function tampilHalamanLogin() {
+    document.getElementById('loginPage').style.display = 'flex';
+    document.querySelector('header').style.display = 'none';
+    document.querySelector('.nav').style.display = 'none';
+  }
+
+  // === LOGIN ===
+  document.getElementById('btnLogin').onclick = () => {
+    const phone = document.getElementById('loginPhone').value.trim();
+    const pass = document.getElementById('loginPassword').value.trim();
+    if (phone === '' || pass === '') {
+      alert('Nomor HP dan Password wajib diisi');
+      return;
+    }
+    localStorage.setItem("sudahLogin", "true");
+    tampilHalamanUtama();
+  };
+
+  function logout(){
+    alert('Anda yakin ingin keluar.');
+    localStorage.removeItem("sudahLogin");
+    tampilHalamanLogin();
+  }
+
+  // === NAVIGASI ===
+  const pages = {
+    home: document.getElementById('homePage'),
+    riwayat: document.getElementById('riwayatPage'),
+    status: document.getElementById('statusPage'),
+    pengaturan: document.getElementById('pengaturanPage')
+  };
+  const navs = {
+    home: document.getElementById('navHome'),
+    riwayat: document.getElementById('navRiwayat'),
+    status: document.getElementById('navStatus'),
+    pengaturan: document.getElementById('navPengaturan')
+  };
+  function showPage(page) {
+    Object.values(pages).forEach(p => p.classList.add('hidden'));
+    Object.values(navs).forEach(n => n.classList.remove('active'));
+    pages[page].classList.remove('hidden');
+    navs[page].classList.add('active');
+  }
+  navs.home.onclick = () => showPage('home');
+  navs.riwayat.onclick = () => showPage('riwayat');
+  navs.status.onclick = () => showPage('status');
+  navs.pengaturan.onclick = () => showPage('pengaturan');
+
+  // === MODAL PIN ===
+  const modal = document.getElementById('modalBackdrop');
+  const pinInputs = document.getElementById('pinInputs');
+  const pinTitle = document.getElementById('pinTitle');
+  const btnConfirm = document.getElementById('btnConfirmPin');
+  const btnCancel = document.getElementById('btnCancelPin');
+  const CORRECT_PIN = "080221";
+
+  function openPinModal(title) {
+    pinTitle.innerText = "Masukkan PIN untuk " + title;
+    modal.style.display = 'flex';
+    generatePinInputs();
+  }
+  function closeModal() { modal.style.display = 'none'; }
+  btnCancel.onclick = closeModal;
+
+  function generatePinInputs() {
+    pinInputs.innerHTML = '';
+    for(let i=0;i<6;i++){
+      const inp = document.createElement('input');
+      inp.type = 'password';
+      inp.maxLength = 1;
+      inp.oninput = moveNext;
+      pinInputs.appendChild(inp);
+    }
+    pinInputs.querySelector('input').focus();
+  }
+
+  function moveNext(e) {
+    if(e.target.value.length===1){
+      const next = e.target.nextElementSibling;
+      if(next) next.focus();
+    }
+  }
+
+  btnConfirm.onclick = () => {
+    const pin = Array.from(pinInputs.querySelectorAll('input')).map(i=>i.value).join('');
+    if(pin===CORRECT_PIN){
+      alert("Pencairan berhasil dilakukan.");
+      closeModal();
+    } else {
+      alert("PIN yang kamu masukkan salah!");
+      generatePinInputs();
+    }
+  };
+
+  document.getElementById('btnCair').onclick = () => openPinModal("Pencairan Dana");
+</script>
+
+</body>
+</html>
